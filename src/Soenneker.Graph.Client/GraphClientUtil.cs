@@ -31,7 +31,8 @@ public sealed class GraphClientUtil : IGraphClientUtil
         _clientSecret = config.GetStringStrict("Azure:AzureAd:ClientSecret");
 
         // No closure: method group
-        _client = new AsyncSingleton<GraphServiceClient>(CreateClient);
+        _client = new AsyncSingleton<GraphServiceClient>(this,
+            static (state, token) => ((GraphClientUtil)state).CreateClient(token));
     }
 
     private ValueTask<GraphServiceClient> CreateClient(CancellationToken token)
