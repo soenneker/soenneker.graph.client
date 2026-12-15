@@ -51,6 +51,6 @@
         <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.926" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Azure.Core" Version="1.65.0" />
+        <PackageReference Include="Azure.Core" Version="1.65.1" />
     </ItemGroup>
 </Project>
